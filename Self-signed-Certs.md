@@ -41,4 +41,65 @@ Create the bitwarden certificate, signed from the root CA:
 
 Note: As of April 2019 iOS 13+ and macOS 15+, the server certificate can not have an expiry > 825 and must include ExtendedKeyUsage extension https://support.apple.com/en-us/HT210176
 
+Reference - https://bitwarden.com/help/article/certificates/
+
+Copy the certificates to .BWDATA and edit config.yml
+
+
+* A Server Certificate (certificate.crt)
+* A Private Key (private.key)
+* A CA Certificate (ca.crt)
+
+
+The following values in config.yml:
+
+ssl_certificate_path: /etc/ssl/your.domain/certificate.crt
+ssl_key_path: /etc/ssl/your.domain/private.key
+ssl_ca_path: /etc/ssl/your.domain/ca.crt
+
+Map to the following files on the host:
+
+./bwdata/ssl/your.domain/certificate.crt
+./bwdata/ssl/your.domain/private.key
+./bwdata/ssl/your.domain/ca.crt
+
+Rebuild and Restart Bitwarden
+./bitwarden.sh rebuild
+./bitwarden.sh restart
+
+
 Add the root certificate and the bitwarden certificate to client computers.
+
+For ArchLinux (Reference - https://wiki.archlinux.org/title/Transport_Layer_Security#Trust_a_certificate_authority_system-wide )
+
+Copy the CA cert and Bitwarden cert to the linux system
+
+Issue the following command to trust the certs
+
+    trust anchor ca.crt
+and
+    trust anchor certificate.crt
+
+For IOS
+
+Copy the files to the IOS device (email yourself, dropbox, icloud, etc..)
+
+On the device, tap on the cert(s) 
+
+Go to 'Settings > General > Profile ' (or 'Settings > Profile')
+
+Install and Verify
+
+Go to 'Settings > About > Certificate Trust Settings' (way down the list) 
+Enable the cert(s)
+
+For MacOS/Macbook
+
+Copy the certs to the laptop
+
+Open each cert with Keychain Access
+
+Install and Trust All for the cert(s)
+
+
+
