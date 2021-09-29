@@ -1,7 +1,8 @@
-Workaround to enable the use of Self-signed certs in Bitwarden Self Hosted environment
+# Enable the use of Self-signed certs in Bitwarden Self Hosted environment
 
 *Compatible with MacOS 15+ and IOS 13+ 
 
+## Creating Keys
 
 Create a CA key (your own little on-premise Certificate Authority):
 
@@ -25,15 +26,15 @@ Create the bitwarden certificate request file:
 
 Create a text file bitwarden.ext with the following content, change the domain names to your setup.
 
-authorityKeyIdentifier=keyid,issuer
-basicConstraints=CA:FALSE
-keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
-extendedKeyUsage = serverAuth
-subjectAltName = @alt_names
+    authorityKeyIdentifier=keyid,issuer
+    basicConstraints=CA:FALSE
+    keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+    extendedKeyUsage = serverAuth
+    subjectAltName = @alt_names
 
-[alt_names]
-DNS.1 = bitwarden.local
-DNS.2 = www.bitwarden.local
+    [alt_names]
+    DNS.1 = bitwarden.local
+    DNS.2 = www.bitwarden.local
 
 Create the bitwarden certificate, signed from the root CA:
 
@@ -43,8 +44,7 @@ Note: As of April 2019 iOS 13+ and macOS 15+, the server certificate can not hav
 
 Reference - https://bitwarden.com/help/article/certificates/
 
-Copy the certificates to .BWDATA and edit config.yml
-
+## Copy the certificates to .BWDATA and edit config.yml
 
 * A Server Certificate (certificate.crt)
 * A Private Key (private.key)
@@ -59,7 +59,7 @@ ssl_ca_path: /etc/ssl/your.domain/ca.crt
 
 Map to the following files on the host:
 
-./bwdata/ssl/your.domain/certificate.crt
+./bwdata/ssl/your.domain/certificate.crtCopy the certificates to .BWDATA and edit config.yml
 ./bwdata/ssl/your.domain/private.key
 ./bwdata/ssl/your.domain/ca.crt
 
@@ -68,9 +68,10 @@ Rebuild and Restart Bitwarden
 ./bitwarden.sh restart
 
 
-Add the root certificate and the bitwarden certificate to client computers.
+## Add the root certificate and the bitwarden certificate to client computers.
 
-For ArchLinux (Reference - https://wiki.archlinux.org/title/Transport_Layer_Security#Trust_a_certificate_authority_system-wide )
+### For ArchLinux 
+(Reference - https://wiki.archlinux.org/title/Transport_Layer_Security#Trust_a_certificate_authority_system-wide )
 
 Copy the CA cert and Bitwarden cert to the linux system
 
@@ -78,9 +79,10 @@ Issue the following command to trust the certs
 
     trust anchor ca.crt
 and
+
     trust anchor certificate.crt
 
-For IOS
+### For IOS
 
 Copy the files to the IOS device (email yourself, dropbox, icloud, etc..)
 
@@ -93,7 +95,7 @@ Install and Verify
 Go to 'Settings > About > Certificate Trust Settings' (way down the list) 
 Enable the cert(s)
 
-For MacOS/Macbook
+### For MacOS/Macbook
 
 Copy the certs to the laptop
 
