@@ -65,7 +65,7 @@ The following values in config.yml:
 
 Map to the following files on the host:
 
-        ./bwdata/ssl/your.domain/certificate.crtCopy the certificates to .BWDATA and edit config.yml
+        ./bwdata/ssl/your.domain/certificate.crt
         ./bwdata/ssl/your.domain/private.key
         ./bwdata/ssl/your.domain/ca.crt
 
